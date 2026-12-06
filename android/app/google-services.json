@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "268814877554",
+    "firebase_url": "https://nim-103022430003-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nim-103022430003",
+    "storage_bucket": "nim-103022430003.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268814877554:android:0f5c66f1ed15ee497793eb",
+        "android_client_info": {
+          "package_name": "com.example.tp_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvLYiS1vQSxvuixBuNM95m_AqiWgk9vMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
