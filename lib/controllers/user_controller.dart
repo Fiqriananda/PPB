@@ -27,4 +27,15 @@ class UserController {
       'createdAt': DateTime.now().toIso8601String(),
     });
   }
+
+  Future<void> updateUsers(String id, String name, String description) async {
+    await _users.doc(id).update({
+      'name': name,
+      'description': description,
+    });
+  }
+
+  Future<void> deleteUsers(String id) async {
+    await _users.doc(id).delete();
+  }
 }

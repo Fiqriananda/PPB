@@ -49,9 +49,22 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  void _showAddUserSheet() {
-    _nameController.clear();
-    _descriptionController.clear();
+  Future<void> _deleteUser(String id) async {
+    try {
+      await widget.controller.deleteUsers(id);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal menghapus data: $e')),
+      );
+    }
+  }
+
+  void _showUserSheet({Map<String, dynamic>? user}) {
+    final isEdit = user != null;
+    _nameController.text = isEdit ? (user['name']?.toString() ?? '') : '';
+    _descriptionController.text =
+        isEdit ? (user['description']?.toString() ?? '') : '';
 
     showModalBottomSheet(
       context: context,
@@ -79,9 +92,9 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Tambah User Baru',
-              style: TextStyle(
+            Text(
+              isEdit ? 'Edit User' : 'Tambah User Baru',
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -119,7 +132,15 @@ class _HomePageState extends State<HomePage> {
                   if (name.isEmpty) return;
 
                   try {
-                    await widget.controller.createUsers(name, description);
+                    if (isEdit) {
+                      await widget.controller.updateUsers(
+                        user['id'].toString(),
+                        name,
+                        description,
+                      );
+                    } else {
+                      await widget.controller.createUsers(name, description);
+                    }
                     if (!sheetContext.mounted) return;
                     Navigator.of(sheetContext).pop();
                   } catch (e) {
@@ -136,7 +157,7 @@ class _HomePageState extends State<HomePage> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: const Text('Save'),
+                child: Text(isEdit ? 'Update' : 'Save'),
               ),
             ),
           ],
@@ -245,6 +266,16 @@ class _HomePageState extends State<HomePage> {
                         ],
                       ),
                     ),
+                    IconButton(
+                      onPressed: () => _showUserSheet(user: user),
+                      icon: const Icon(Icons.edit, color: Color(0xFF4A5D8F)),
+                      tooltip: 'Edit',
+                    ),
+                    IconButton(
+                      onPressed: () => _deleteUser(user['id'].toString()),
+                      icon: const Icon(Icons.delete, color: Colors.redAccent),
+                      tooltip: 'Delete',
+                    ),
                   ],
                 ),
               );
@@ -253,7 +284,7 @@ class _HomePageState extends State<HomePage> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _showAddUserSheet,
+        onPressed: () => _showUserSheet(),
         backgroundColor: const Color(0xFF4285F4),
         foregroundColor: Colors.white,
         shape: const CircleBorder(),
